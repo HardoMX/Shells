@@ -1,6 +1,8 @@
 #!/bin/bash
 
-stty -ixon #Disable ctrls-S and ctrl-Q
+if [[ -t 0 ]]; then
+    stty -ixon #Disable ctrls-S and ctrl-Q
+fi
 HISTSIZE= HISTFILESIZE= #Set History File to Infinite
 
 alias mkd="mkdir -pv"

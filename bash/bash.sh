@@ -19,14 +19,15 @@ else
 fi
 alias grep="grep --color=auto"
 
-GIT_EDITOR=/usr/bin/nvim
+GIT_EDITOR=nvim
 export GIT_EDITOR
 
 if hash oh-my-posh 2>/dev/null;
 then
     # Choose between local and web-based config location. Local is faster, but web-based might be more up to date depending on your config
     # # eval "$(oh-my-posh init bash --config https://raw.githubusercontent.com/HardoMX/Shells/main/oh-my-posh/theme.omp.json)"
-    eval "$(oh-my-posh init bash --config $HOME/Shells/oh-my-posh/theme.omp.json)"
+    theme="$(dirname "${BASH_SOURCE[0]}")/../oh-my-posh/theme.omp.json"
+    eval "$(oh-my-posh init bash --config "$theme")"
 fi
 
 if hash git 2>/dev/null;
@@ -51,7 +52,7 @@ then
     export PATH="$PATH:$GEM_HOME/bin"
 fi
 
-SUDO_EDITOR=/usr/bin/nvim
+SUDO_EDITOR=nvim
 
 if hash bob 2>/dev/null;
 then

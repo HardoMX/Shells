@@ -9,7 +9,7 @@ alias mkd="mkdir -pv"
 alias cd..="cd .."
 alias cd...="cd ../.."
 
-if hash lsd 2>/dev/null;
+if type -P lsd 2>/dev/null;
 then
     alias ll="lsd -hal --group-directories-first"
     alias ls="lsd -ha --group-directories-first"
@@ -22,7 +22,7 @@ alias grep="grep --color=auto"
 GIT_EDITOR=nvim
 export GIT_EDITOR
 
-if hash oh-my-posh 2>/dev/null;
+if type -P oh-my-posh 2>/dev/null;
 then
     # Choose between local and web-based config location. Local is faster, but web-based might be more up to date depending on your config
     # # eval "$(oh-my-posh init bash --config https://raw.githubusercontent.com/HardoMX/Shells/main/oh-my-posh/theme.omp.json)"
@@ -30,7 +30,7 @@ then
     eval "$(oh-my-posh init bash --config "$theme")"
 fi
 
-if hash git 2>/dev/null;
+if type -P git 2>/dev/null;
 then
     alias gstat="git status"
     alias gadd="git add"
@@ -41,12 +41,12 @@ then
     alias gdiff="git diff"
 fi
 
-if hash fastfetch 2>/dev/null;
+if type -P fastfetch 2>/dev/null;
 then
     alias neofetch="fastfetch"
 fi
 
-if hash gem 2>/dev/null;
+if type -P gem 2>/dev/null;
 then
     export GEM_HOME="$(ruby -e 'puts Gem.user_dir')"
     export PATH="$PATH:$GEM_HOME/bin"
@@ -54,7 +54,7 @@ fi
 
 SUDO_EDITOR=nvim
 
-if hash bob 2>/dev/null;
+if type -P bob 2>/dev/null;
 then
     SUDO_EDITOR=$HOME/.local/share/bob/nvim-bin/nvim
     export PATH="$PATH:$HOME/.local/share/bob/nvim-bin"
@@ -62,7 +62,7 @@ fi
 
 export SUDO_EDITOR
 
-if hash go 2>/dev/null;
+if type -P go 2>/dev/null;
 then
     export PATH="$HOME/go/bin:$PATH"
 fi
